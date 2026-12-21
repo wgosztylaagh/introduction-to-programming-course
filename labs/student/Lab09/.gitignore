@@ -1,0 +1,4 @@
+__pycache__/
+data/*.tenv3
+results/*
+!results/.gitkeep
