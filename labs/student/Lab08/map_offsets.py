@@ -6,6 +6,8 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
+from station_offset import estimate_offset, read_positions
+
 #A0. Import the two functions from station_offset.py that you will use.
 
 
@@ -39,6 +41,15 @@ def summarize_stations(position_files, before_date, after_date):
 
     # A. Loop over position_files. Read each file and estimate its offset.
     # Use the file stem as station_id and append one dictionary per file.
+    for each_path in position_files:
+        positions = read_positions(each_path)
+        offset = estimate_offset(positions, before_date, after_date)
+        print(each_path)
+        print(each_path.stem)
+        row = {
+            "station_id": each_path.stem,
+            }
+
 
     return pd.DataFrame(rows, columns=OFFSET_COLUMNS)
 
